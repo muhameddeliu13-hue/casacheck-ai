@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource/source-serif-4/500.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/source-serif-4/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+:root {
+  /* Blu vivo - colore primario, moderno e fluido */
+  --color-navy-950: #0c1830;
+  --color-navy-900: #2563eb;
+  --color-navy-800: #3b82f6;
+  --color-navy-700: #2f6fed;
+  --color-navy-600: #93c5fd;
+
+  /* Bianco e grigi neutri con tonalità fredda */
+  --color-paper: #f5f7fb;
+  --color-white: #ffffff;
+  --color-gray-50: #f3f5f9;
+  --color-gray-100: #eef1f6;
+  --color-gray-200: #e2e6ee;
+  --color-gray-300: #c7cee0;
+  --color-gray-500: #6b7488;
+  --color-gray-700: #414a5c;
+  --color-gray-900: #171d2b;
+
+  /* Colori di stato */
+  --color-status-green-fg: #15803d;
+  --color-status-green-bg: #ecfdf3;
+  --color-status-green-border: #b7e4c7;
+
+  --color-status-amber-fg: #b45309;
+  --color-status-amber-bg: #fef6e7;
+  --color-status-amber-border: #f6dfa4;
+
+  --color-status-red-fg: #b91c1c;
+  --color-status-red-bg: #fdedec;
+  --color-status-red-border: #f3c2be;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 55, 0.04), 0 1px 3px rgba(16, 24, 55, 0.06);
+  --shadow-card-hover: 0 4px 10px rgba(16, 24, 55, 0.07), 0 2px 4px rgba(16, 24, 55, 0.05);
+}
+
+@theme inline {
+  --color-navy-950: var(--color-navy-950);
+  --color-navy-900: var(--color-navy-900);
+  --color-navy-800: var(--color-navy-800);
+  --color-navy-700: var(--color-navy-700);
+  --color-navy-600: var(--color-navy-600);
+  --color-paper: var(--color-paper);
+  --color-gray-50: var(--color-gray-50);
+  --color-gray-100: var(--color-gray-100);
+  --color-gray-200: var(--color-gray-200);
+  --color-gray-300: var(--color-gray-300);
+  --color-gray-500: var(--color-gray-500);
+  --color-gray-700: var(--color-gray-700);
+  --color-gray-900: var(--color-gray-900);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-gray-900);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-navy-800);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy-700);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Card moderna con ombra morbida, usata in tutta l'app al posto degli angoli netti */
+.app-card {
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.app-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Bagliore sfumato usato nella hero della landing per un tocco moderno e fluido */
+.hero-glow {
+  background: radial-gradient(60% 60% at 20% 20%, rgba(37, 99, 235, 0.16) 0%, transparent 70%),
+    radial-gradient(50% 50% at 85% 15%, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+}
+
+/* Filigrana editoriale, non più usata nella hero ma lasciata disponibile come utility */
+.ledger-mark {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--color-gray-200) 27px,
+    var(--color-gray-200) 28px
+  );
+}
